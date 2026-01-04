@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation JUBILÆUM</title>
+<style>
+body {
+    background-color: black;
+    color: #00ff66;
+    font-family: "Courier New", monospace;
+    padding: 20px;
+}
+#terminal {
+    white-space: pre-wrap;
+    line-height: 1.4;
+}
+input {
+    background: black;
+    color: #00ff66;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    width: 100%;
+}
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<input id="input" autofocus />
+<script>
+const terminal = document.getElementById("terminal");
+const input = document.getElementById("input");
+
+let stage = 0;
+
+function print(text) {
+    terminal.innerHTML += text + "\n";
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+// Initial terminal screen
+print("SECURE TERMINAL INITIALIZED");
+print("OPERATION: JUBILÆUM");
+print("STATUS: AWAITING AGENT");
+print("");
+print("ENTER AGENT CODENAME:");
+
+input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        const value = input.value.trim();
+        input.value = "";
+        switch(stage) {
+            case 0:
+                print("> " + value);
+                print("CODENAME: GYPSY");
+                print("(ASSIGNED. NOT NEGOTIABLE)");
+                print("STATUS: ACTIVE");
+                print("");
+                print("PRIOR TO ACTIVATION,");
+                print("YOU WERE ISSUED");
+                print("A STANDARD TRAVEL TOOL / WEIGHT.");
+                print("RETRIEVE IT.");
+                print("ENTER THE LABEL EXACTLY AS PRINTED:");
+                stage = 1;
+                break;
+
+            case 1:
+                print("> " + value);
+                if(value.toUpperCase() === "MYCARBON") {
+                    print("LABEL RECEIVED: MYCARBON");
+                    print("CONFIRMED.");
+                    print("ISSUED: DECEMBER 24");
+                    print("PURPOSE: STABILIZATION");
+                    print("");
+                    print("AGENT RESPONSE AT TIME OF ISSUE:");
+                    print('"SILLY BUT USEFUL."');
+                    print('"HOW ROMANTIC."');
+                    print("");
+                    print("CLARIFICATION:");
+                    print("THIS WAS NOT A JOKE.");
+                    print("IT WAS A SOFT LAUNCH.");
+                    print("");
+                    print("OPERATION JUBILÆUM REQUIRES");
+                    print("PREPOSITIONED EQUIPMENT.");
+                    print("EQUIPMENT IS MARKED WITH YOUR IDENTIFIER.");
+                    print("RETRIEVE THE PACKAGE.");
+                    print("LOCATION:");
+                    print("WHERE HEAT BELONGS,");
+                    print("BUT IS CURRENTLY OFF DUTY.");
+                    print("");
+                    print("ENTER THE MANUFACTURER AS PRINTED ON THE ITEM:");
+                    stage = 2;
+                } else {
+                    print("INVALID LABEL. TRY AGAIN.");
+                }
+                break;
+
+            case 2:
+                print("> " + value);
+                if(value.toUpperCase() === "ARKET") {
+                    print("MANUFACTURER: ARKET");
+                    print("CONFIRMED.");
+                    print("STATUS: READY FOR DEPARTURE.");
+                    print("(GOOD EYE.)");
+                    print("");
+                    print("FINAL DIRECTIVE:");
+                    print("ENTER DESTINATION CODE FROM DEAD DROP:");
+                    stage = 3;
+                } else {
+                    print("INVALID MANUFACTURER. TRY AGAIN.");
+                }
+                break;
+
+            case 3:
+                print("> " + value);
+                if(value.toUpperCase() === "09012026-ELSKER") {
+                    print("DESTINATION CODE CONFIRMED: 09012026-ELSKER");
+                    print("");
+                    print("OPERATION JUBILÆUM ACTIVATED");
+                    print("PREPARE FOR DEPARTURE, GYPSY.");
+                    print("");
+                    print("END TRANSMISSION.");
+                    stage = 4;
+                    input.disabled = true; // terminal finished
+                } else {
+                    print("INVALID DESTINATION CODE. TRY AGAIN.");
+                }
+                break;
+        }
+    }
+});
+</script>
+</body>
+</html>
